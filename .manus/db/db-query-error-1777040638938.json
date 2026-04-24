@@ -1,0 +1,14 @@
+{
+  "query": "CREATE TABLE `pages` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`name` varchar(255) NOT NULL,\n\t`description` text,\n\t`platforms` json NOT NULL DEFAULT ('[]'),\n\t`alertThreshold` int NOT NULL DEFAULT 3,\n\t`alertWindowDays` int NOT NULL DEFAULT 7,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `pages_id` PRIMARY KEY(`id`)\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway06.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2fwG9itfQr92vJF.root --database 5g6Q6HvhtRCzNeHDeiDkjW --execute CREATE TABLE `pages` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`name` varchar(255) NOT NULL,\n\t`description` text,\n\t`platforms` json NOT NULL DEFAULT ('[]'),\n\t`alertThreshold` int NOT NULL DEFAULT 3,\n\t`alertWindowDays` int NOT NULL DEFAULT 7,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `pages_id` PRIMARY KEY(`id`)\n)",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your TiDB version for the right syntax to use line 5 column 41 near \"'[]'),",
+    "\t`alertThreshold` int NOT NULL DEFAULT 3,",
+    "\t`alertWindowDays` int NOT NULL DEFAULT 7,",
+    "\t`createdAt` timestamp NOT NULL DEFAULT (now()),",
+    "\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,",
+    "\tCONSTRAINT `pages_id` PRIMARY KEY(`id`)",
+    ")\""
+  ]
+}
